@@ -6,18 +6,23 @@ customers, reservations, delivery, marketing, and an AI manager.
 Made Pakistan-first (rupees, Urdu/English, local tax settings), ready for
 other countries later.
 
-**Current status — read this first:** Phase 1a + 1b are done: plan, database
-design, tested core calculations, Supabase email/password login, restaurant +
-branch onboarding, owner role, protected dashboard shell (sidebar, dark mode).
-The working modules (POS, kitchen, inventory...) are Phase 2+ and are
-**not built yet** — grey menu items say so honestly. Nothing here is a fake
-demo pretending to work.
+**Current status — read this first:** The live app now matches the preview:
+dashboard (today's sales, gross/net profit estimate, 7-day chart, low stock,
+recent orders), POS billing (variants, add-ons, promo codes, split payments
+cash/JazzCash/Easypaisa/card, receipt print), orders with status flow, kitchen
+display, tables, menu CRUD, inventory with stock ledger, recipes & food cost
+(POS deducts stock), purchasing (suppliers, PO, receive goods → avg cost),
+finance (expenses, P&L), employees, customers/CRM + loyalty, reservations,
+delivery with rider dispatch, promotions, multi-branch, reports + CSV export,
+rule-based AI Manager (real data only), tax settings, dark mode, mobile layout.
+All money is integer paisa. Demo data: run `db/seed-demo.sql` once in Supabase
+SQL Editor (org 'Zaiqa Mahal'; guarded, safe to re-run).
 
 ## What you need (accounts)
 1. **Supabase** (free) — DONE: project `restaurant-os` (Singapore).
 2. **Vercel** (free Hobby) — DONE.
-3. **GitHub** — empty repo `restaurant-os` under `uddinusman0305-bit`
-   still to create, then code is pushed and imported into Vercel.
+3. **GitHub** — DONE: repo `uddinusman0305-bit/restaurant-os`; Vercel
+   auto-deploys on push to main. Live: restaurant-os-ecru-delta.vercel.app
 4. Later, only when needed: JazzCash/
    Easypaisa merchant accounts, WhatsApp Business, FBR/provincial tax
    registration. See `docs/INTEGRATIONS.md`. **No paid service is needed now.**
@@ -64,25 +69,27 @@ Pro ~$25/month for production). Verify current prices/limits before relying
 on any free tier — they change.
 
 ## Known limitations right now
-- Only login, onboarding and the dashboard shell exist; all 20 working
-  modules are Phase 2+. Dashboard numbers arrive with POS data (Phase 2).
-- Supabase project exists (`restaurant-os`, Singapore) but the schema must
-  still be applied via SQL Editor chunks; app not yet deployed to Vercel.
-- Verified 2026-12-16: `npm install` OK, `npm test` 11/11 pass,
-  `npm run build` passes with and without env vars set.
-- All integrations (payments, WhatsApp, tax) are interfaces only — untested,
-  need merchant/regulatory approval. Manual payment recording is the plan
-  for day one.
-- Offline POS is designed (idempotency keys, sync queue) but not built.
+- Automation sending (WhatsApp/email), notifications delivery and platform
+  admin/subscription billing are labelled in-app, not connected — they need
+  provider/merchant accounts. Automation rules can be saved.
+- JazzCash/Easypaisa/card are recorded payments, not live gateway collection.
+  FBR/provincial e-invoicing filing is not connected; tax rate is configurable.
+- Offline POS is designed (idempotency keys) but not built; internet required.
+- AI Manager is rule-based on real data, not a language model.
+- COGS/profit is an estimate from recipes × average stock cost; items without
+  recipes are counted and labelled.
+- Verified 2026-12-16: `npm test` 11/11 pass, `npm run build` passes
+  (all 20 dashboard routes). Live Supabase flows need the seed + a manual
+  POS order check after each deploy.
 
 ## Roadmap checklist
 - [x] Phase 1a: architecture, database schema, skeleton, core logic + tests
 - [x] Phase 1b: Supabase + auth + organisation/branch onboarding + owner role + dashboard shell (deploy steps in docs/DEPLOY.md)
-- [ ] Phase 2: POS, orders, kitchen display, tables, payments, receipts
-- [ ] Phase 3: inventory, recipes/food cost, suppliers, purchase orders
-- [ ] Phase 4: finance reports, employees, CRM, reservations, delivery
-- [ ] Phase 5: multi-branch, marketing, automation, platform admin
-- [ ] Phase 6: AI manager + forecasting
+- [x] Phase 2: POS, orders, kitchen display, tables, payments, receipts
+- [x] Phase 3: inventory, recipes/food cost, suppliers, purchase orders
+- [x] Phase 4: finance reports, employees, CRM, reservations, delivery
+- [~] Phase 5: multi-branch + promotions done; automation rules saved, sending + platform admin pending provider accounts
+- [~] Phase 6: rule-based AI manager done; LLM chat + forecasting pending
 - [ ] Phase 7: mobile app, offline hardening, production readiness
 
 Full checklist with detail: `docs/ARCHITECTURE.md`.

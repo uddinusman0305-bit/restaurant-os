@@ -584,3 +584,8 @@ begin
 end $$;
 revoke all on function create_restaurant_setup(text,text,text,text,text,text) from public;
 grant execute on function create_restaurant_setup(text,text,text,text,text,text) to authenticated;
+
+-- Grants (required when project created without automatic Data API access; RLS still restricts rows)
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+alter default privileges in schema public grant select, insert, update, delete on tables to authenticated;
